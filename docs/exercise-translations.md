@@ -16,4 +16,9 @@ The dataset unit test checks known IDs, names, step counts, and source empty ste
 - `Lying_Rear_Delt_Raise`: the source starts with both arms but ends by saying to switch to the other arm.
 - `Narrow_Stance_Squats`: the source describes a narrow stance but retains a note about a medium stance.
 
+- `Seated_Barbell_Military_Press`: step 2 describes both an overhead and shoulder-height starting position.
+- `Seated_Close-Grip_Concentration_Barbell_Curl`: step 3 refers to dumbbells despite the barbell setup.
+- `Smith_Machine_Pistol_Squat`: step 2 ends in a stray list number `3`; the translation omits that formatting artifact.
+- `Smith_Single-Leg_Split_Squat`: the source makes a blanket claim about knees passing the toes; the translation attributes that claim to the source.
+
 These are pre-existing source issues. The translation change does not replace the canonical dataset or images.
