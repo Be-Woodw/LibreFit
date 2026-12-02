@@ -156,8 +156,7 @@ class DataHelper(
         muscleDistributionStatisticsChart: StatisticsChart,
         workoutsWithExercises: List<WorkoutWithExercisesAndSets>,
         muscleDistributionCutoffs: List<LocalDateTime>,
-        includeOlderWorkouts: Boolean = false,
-        translations: Map<String, ExerciseTranslation> = emptyMap()
+        includeOlderWorkouts: Boolean = false
     ): List<Point> {
         if (workoutsWithExercises.isEmpty()) {
             return emptyList()
@@ -306,7 +305,8 @@ class DataHelper(
         exerciseDistributionStatisticsChart: StatisticsChart,
         workoutsWithExercises: List<WorkoutWithExercisesAndSets>,
         exerciseDistributionCutoffs: List<LocalDateTime>,
-        includeOlderWorkouts: Boolean = false
+        includeOlderWorkouts: Boolean = false,
+        translations: Map<String, ExerciseTranslation> = emptyMap()
     ): List<Point> {
         if (workoutsWithExercises.isEmpty()) {
             return emptyList()
