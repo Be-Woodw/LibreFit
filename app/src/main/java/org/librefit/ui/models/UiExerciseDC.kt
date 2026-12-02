@@ -38,5 +38,8 @@ data class UiExerciseDC(
     val instructions: ImmutableList<String> = persistentListOf(),
     val category: Category = Category.POWERLIFTING,
     val images: ImmutableList<String> = persistentListOf(),
-    val isCustomExercise: Boolean = false
+    val isCustomExercise: Boolean = false,
+    // Preserve source text so localized display values are never written back to Room.
+    val sourceName: String? = null,
+    val sourceInstructions: ImmutableList<String>? = null
 )
