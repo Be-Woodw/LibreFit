@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.librefit.db.entity.ExerciseDC
 import org.librefit.db.relations.WorkoutWithExercisesAndSets
+import org.librefit.db.repository.DatasetRepository
 import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.SetMode
@@ -40,6 +41,7 @@ import kotlin.random.Random
 class EditWorkoutScreenViewModel(
     route: Route.EditWorkoutScreen,
     private val workoutRepository: WorkoutRepository,
+    private val datasetRepository: DatasetRepository,
     private val ioDispatcher: CoroutineDispatcher,
     private val userPreferencesRepository: UserPreferencesRepository,
 ) : ViewModel() {
@@ -138,7 +140,7 @@ class EditWorkoutScreenViewModel(
                     }
                 }
             ),
-            exerciseDC = exerciseDC.toUi()
+            exerciseDC = datasetRepository.toUi(exerciseDC)
         )
 
         _exercises.update { exercises ->

@@ -64,7 +64,12 @@ class ExercisesScreenViewModel(
             dataset
         ) { q, f, dataset ->
             dataset
-                .map { e -> e to fuzzySearch(e.name, q) }
+                .map { e ->
+                    e to maxOf(
+                        fuzzySearch(e.name, q),
+                        e.sourceName?.let { fuzzySearch(it, q) } ?: 0
+                    )
+                }
                 .filter { (e, score) -> score > 60 && filterExercise(e, f) }
                 .sortedByDescending { it.second }
                 .map { it.first }

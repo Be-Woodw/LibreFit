@@ -62,7 +62,7 @@ val libreFitModules = module {
     includes(databaseModule, dataStoreModule, dispatcherModule, coroutineScopeModule)
 
     // Data layer — explicit lambdas where a qualifier-decorated dependency exists
-    single { WorkoutRepository(get()) }
+    single { WorkoutRepository(get(), get()) }
     single { MeasurementRepository(get()) }
     single {
         DatasetRepository(get(), get(named<ApplicationScope>()), get(), androidContext())
@@ -105,7 +105,7 @@ val libreFitModules = module {
         EditExerciseScreenViewModel(route, get(), get())
     }
     viewModel { (route: Route.EditWorkoutScreen) ->
-        EditWorkoutScreenViewModel(route, get(), get(named<IoDispatcher>()), get())
+        EditWorkoutScreenViewModel(route, get(), get(), get(named<IoDispatcher>()), get())
     }
     viewModel { (route: Route.InfoExerciseScreen) ->
         InfoExerciseScreenViewModel(route, get(), get(), get(), get())

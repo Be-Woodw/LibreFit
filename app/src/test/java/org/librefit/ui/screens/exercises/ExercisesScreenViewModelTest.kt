@@ -87,6 +87,26 @@ class ExercisesScreenViewModelTest {
     }
 
     @Test
+    fun searchMatchesChineseAndSourceEnglishNames() = runTest(
+        context = mainDispatcherRule.testDispatcher
+    ) {
+        val exercise = UiExerciseDC(name = "杠铃硬拉", sourceName = "Barbell Deadlift")
+        datasetFlow.value = listOf(exercise)
+        viewModel.filteredExerciseList.test {
+            awaitItem()
+            viewModel.updateQuery("deadlift")
+            mainDispatcherRule.testDispatcher.scheduler.advanceTimeBy(301L)
+            assertEquals(listOf(exercise), awaitItem())
+            viewModel.updateQuery("不存在的动作")
+            mainDispatcherRule.testDispatcher.scheduler.advanceTimeBy(301L)
+            assertTrue(awaitItem().isEmpty())
+            viewModel.updateQuery("硬拉")
+            mainDispatcherRule.testDispatcher.scheduler.advanceTimeBy(301L)
+            assertEquals(listOf(exercise), awaitItem())
+        }
+    }
+
+    @Test
     fun `initial state - query is empty`() = runTest {
         assertTrue(viewModel.query.value.isEmpty())
     }

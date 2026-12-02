@@ -12,6 +12,7 @@ import android.content.Context
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import org.librefit.db.entity.ExerciseTranslation
 import org.librefit.db.relations.WorkoutWithExercisesAndSets
 import org.librefit.db.repository.MeasurementRepository
 import org.librefit.db.repository.UserPreferencesRepository
@@ -305,7 +306,8 @@ class DataHelper(
         exerciseDistributionStatisticsChart: StatisticsChart,
         workoutsWithExercises: List<WorkoutWithExercisesAndSets>,
         exerciseDistributionCutoffs: List<LocalDateTime>,
-        includeOlderWorkouts: Boolean = false
+        includeOlderWorkouts: Boolean = false,
+        translations: Map<String, ExerciseTranslation> = emptyMap()
     ): List<Point> {
         if (workoutsWithExercises.isEmpty()) {
             return emptyList()
@@ -418,7 +420,7 @@ class DataHelper(
                 // buckets which are defined by cutoffs
                 Point(
                     yValues = list,
-                    xValue = exercise.name,
+                    xValue = translations[exercise.id]?.name ?: exercise.name,
                 )
             }
     }

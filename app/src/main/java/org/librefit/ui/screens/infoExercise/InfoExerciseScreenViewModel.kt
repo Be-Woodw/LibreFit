@@ -39,7 +39,6 @@ import org.librefit.ui.components.charts.Point
 import org.librefit.ui.models.UiExerciseDC
 import org.librefit.ui.models.UiWorkoutWithExercisesAndSets
 import org.librefit.ui.models.mappers.toEntity
-import org.librefit.ui.models.mappers.toUi
 
 class InfoExerciseScreenViewModel(
     route: Route.InfoExerciseScreen,
@@ -85,9 +84,8 @@ class InfoExerciseScreenViewModel(
     }
 
     val workoutsWithExercises: StateFlow<List<UiWorkoutWithExercisesAndSets>> = workoutRepository
-        .getCompletedWorkoutsWithExercisesWithIdExerciseDC(idExerciseDC)
+        .getCompletedWorkoutsWithExercisesWithIdExerciseDCUi(idExerciseDC)
         .distinctUntilChanged()
-        .map { list -> list.map { it.toUi() } }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
@@ -106,7 +104,7 @@ class InfoExerciseScreenViewModel(
                 else -> when (exerciseDC.equipment) {
                     Equipment.BODY_ONLY, Equipment.FOAM_ROLL, Equipment.EXERCISE_BALL,
                     Equipment.MEDICINE_BALL, Equipment.BANDS ->
-                        if (exerciseDC.name.contains("Weighted", true))
+                        if ((exerciseDC.sourceName ?: exerciseDC.name).contains("Weighted", true))
                             WeightedBodyweightChart.HEAVIEST_WEIGHT else BodyweightChart.MOST_REPS
 
                     else -> LoadChart.HEAVIEST_WEIGHT
