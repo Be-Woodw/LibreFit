@@ -25,7 +25,6 @@ import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.chart.WorkoutChart
 import org.librefit.helpers.DataHelper
 import org.librefit.ui.components.charts.Point
-import org.librefit.ui.models.mappers.toUi
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
@@ -41,9 +40,7 @@ class ProfileScreenViewModel(
             initialValue = emptyList()
         )
 
-    val workoutsWithExercisesUi = workoutsWithExercises.map { workoutWithExercises ->
-        workoutWithExercises.map { it.toUi() }
-    }
+    val workoutsWithExercisesUi = workoutRepository.completedWorkoutsWithExercisesAndSetsUi
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
