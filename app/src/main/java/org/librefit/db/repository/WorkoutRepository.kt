@@ -74,6 +74,8 @@ class WorkoutRepository(
      * Localized UI projection of completed workouts. The underlying Room flow remains
      * language-neutral for statistics and data processing.
      */
+    val exerciseTranslations = datasetRepository.translations
+
     val completedWorkoutsWithExercisesAndSetsUi =
         combine(completedWorkoutsWithExercisesAndSets, datasetRepository.translations) { workouts, translations ->
             workouts.map { it.toUi(translations) }
