@@ -9,6 +9,7 @@
 package org.librefit.db.repository
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -33,6 +34,7 @@ import org.librefit.ui.models.mappers.toUi
  */
 class WorkoutRepository(
     private val workoutDao: WorkoutDao,
+    private val datasetRepository: DatasetRepository,
 ) {
     private val mutex = Mutex()
 
@@ -68,10 +70,20 @@ class WorkoutRepository(
         workoutDao.getWorkoutsWithExercisesAndSetsByState(WorkoutState.RUNNING)
             .map { workouts -> workouts.map { it.sortedByExercisePosition() } }
 
+    /**
+     * Localized UI projection of completed workouts. The underlying Room flow remains
+     * language-neutral for statistics and data processing.
+     */
+    val completedWorkoutsWithExercisesAndSetsUi =
+        combine(completedWorkoutsWithExercisesAndSets, datasetRepository.translations) { workouts, translations ->
+            workouts.map { it.toUi(translations) }
+        }
+
 
 
     suspend fun getWorkoutWithExercisesAndSets(workoutID: Long): UiWorkoutWithExercisesAndSets {
-        return workoutDao.getWorkoutWithExercisesAndSets(id = workoutID).toUi()
+        return workoutDao.getWorkoutWithExercisesAndSets(id = workoutID)
+            .toUi(datasetRepository.currentTranslations())
     }
 
     suspend fun getRoutineFromRoutineID(routineId: Long): Workout {
@@ -105,6 +117,14 @@ class WorkoutRepository(
         ).map { it.sortedByExercisePosition() }
     }
 
+    suspend fun getCompletedWorkoutsWithExercisesAndSetsFromRoutineUi(
+        routineId: Long
+    ): List<UiWorkoutWithExercisesAndSets> {
+        val translations = datasetRepository.currentTranslations()
+        return getCompletedWorkoutsWithExercisesAndSetsFromRoutine(routineId)
+            .map { it.toUi(translations) }
+    }
+
     /**
      * Refer to [WorkoutDao.addWorkoutWithExercisesAndSets]
      */
@@ -128,4 +148,14 @@ class WorkoutRepository(
                 }
             }
     }
+
+    fun getCompletedWorkoutsWithExercisesWithIdExerciseDCUi(
+        idExerciseDC: String
+    ): Flow<List<UiWorkoutWithExercisesAndSets>> =
+        combine(
+            getCompletedWorkoutsWithExercisesWithIdExerciseDC(idExerciseDC),
+            datasetRepository.translations
+        ) { workouts, translations ->
+            workouts.map { it.toUi(translations) }
+        }
 }
