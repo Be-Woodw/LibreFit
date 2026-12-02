@@ -9,15 +9,16 @@
 package org.librefit.ui.models.mappers
 
 import kotlinx.collections.immutable.toImmutableList
+import org.librefit.db.entity.ExerciseTranslation
 import org.librefit.db.relations.WorkoutWithExercisesAndSets
 import org.librefit.ui.models.UiWorkoutWithExercisesAndSets
 
-fun WorkoutWithExercisesAndSets.toUi(): UiWorkoutWithExercisesAndSets {
+fun WorkoutWithExercisesAndSets.toUi(translations: Map<String, ExerciseTranslation> = emptyMap()): UiWorkoutWithExercisesAndSets {
     return UiWorkoutWithExercisesAndSets(
         workout = workout.toUi(),
         exercisesWithSets = exercisesWithSets
             .sortedBy { it.exercise.position }
-            .map { it.toUi() }
+            .map { it.toUi(translations) }
             .toImmutableList()
     )
 }
