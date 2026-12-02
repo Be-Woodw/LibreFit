@@ -29,4 +29,13 @@ The dataset unit test checks known IDs, names, step counts, and source empty ste
 - `Weighted_Squat`: the source makes a blanket knees-past-toes claim; the translation attributes it to the source.
 - `Wide-Grip_Barbell_Bench_Press` and `Wide-Grip_Decline_Barbell_Bench_Press`: the source describes the bar as perpendicular to the floor; the translation attributes that contradictory geometry to the source.
 
+- `Side_Laterals_to_Front_Raise`: steps 2 and 3 both describe a front raise, despite the title suggesting a lateral-to-front transition.
+- `Speed_Squats` and `Zercher_Squats`: the source repeats the blanket knees-past-toes claim; the translation attributes it to the source.
+- `Stiff-Legged_Dumbbell_Deadlift`: the breathing directions differ from the barbell variant and are retained.
+- `Suspended_Reverse_Crunch`: the source says anterior pelvic tilt while describing spinal flexion; this direction is retained and attributed.
+- `Suspended_Row`: the source says to protract the shoulder blades during the pull; this is retained and attributed.
+- `Tate_Press`: step 2 specifies both shoulder-width and wider-than-shoulder-width arm spacing.
+- `Tuck_Crunch`: the source describes knees and toes as parallel to the floor, despite those being points rather than segments.
+- `Wind_Sprints`: step 2 ends in a stray list number `3`; the translation omits that formatting artifact.
+
 These are pre-existing source issues. The translation change does not replace the canonical dataset or images.
