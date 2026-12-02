@@ -21,4 +21,7 @@ The dataset unit test checks known IDs, names, step counts, and source empty ste
 - `Smith_Machine_Pistol_Squat`: step 2 ends in a stray list number `3`; the translation omits that formatting artifact.
 - `Smith_Single-Leg_Split_Squat`: the source makes a blanket claim about knees passing the toes; the translation attributes that claim to the source.
 
+- `Standing_Leg_Curl`: the source combines a standing-machine setup with the word “lie”; the translation retains the described forward-leaning supported position.
+- `Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl`: the title says palms-up, while the setup specifies a pronated grip with palms facing backward; the instructions retain that setup.
+
 These are pre-existing source issues. The translation change does not replace the canonical dataset or images.
