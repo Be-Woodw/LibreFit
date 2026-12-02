@@ -121,13 +121,15 @@ class StatisticsScreenViewModel(
     val exercisesDistributionPoints: StateFlow<List<Point>> = combine(
         workoutRepository.completedWorkoutsWithExercisesAndSets,
         exercisesDistributionStatisticsChart,
-        cutoffs
-    ) { workouts, statisticsChart, cutoffs ->
+        cutoffs,
+        workoutRepository.exerciseTranslations
+    ) { workouts, statisticsChart, cutoffs, translations ->
         dataHelper.fetchExercisesDistributionWithTimeBuckets(
             exerciseDistributionStatisticsChart = statisticsChart,
             workoutsWithExercises = workouts,
             exerciseDistributionCutoffs = cutoffs,
-            includeOlderWorkouts = cutoffs.size <= 3
+            includeOlderWorkouts = cutoffs.size <= 3,
+            translations = translations
         )
     }
         .distinctUntilChanged()
