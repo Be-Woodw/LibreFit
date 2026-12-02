@@ -265,7 +265,7 @@ class WorkoutScreenViewModel(
                     }
                 }
             ),
-            exerciseDC = exerciseDC.toUi()
+            exerciseDC = datasetRepository.toUi(exerciseDC)
         )
 
         _exercises.update { exercises ->
