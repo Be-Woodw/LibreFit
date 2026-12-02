@@ -104,7 +104,7 @@ class InfoExerciseScreenViewModel(
                 else -> when (exerciseDC.equipment) {
                     Equipment.BODY_ONLY, Equipment.FOAM_ROLL, Equipment.EXERCISE_BALL,
                     Equipment.MEDICINE_BALL, Equipment.BANDS ->
-                        if (exerciseDC.name.contains("Weighted", true))
+                        if ((exerciseDC.sourceName ?: exerciseDC.name).contains("Weighted", true))
                             WeightedBodyweightChart.HEAVIEST_WEIGHT else BodyweightChart.MOST_REPS
 
                     else -> LoadChart.HEAVIEST_WEIGHT

@@ -105,7 +105,7 @@ val libreFitModules = module {
         EditExerciseScreenViewModel(route, get(), get())
     }
     viewModel { (route: Route.EditWorkoutScreen) ->
-        EditWorkoutScreenViewModel(route, get(), get(named<IoDispatcher>()), get())
+        EditWorkoutScreenViewModel(route, get(), get(), get(named<IoDispatcher>()), get())
     }
     viewModel { (route: Route.InfoExerciseScreen) ->
         InfoExerciseScreenViewModel(route, get(), get(), get(), get())

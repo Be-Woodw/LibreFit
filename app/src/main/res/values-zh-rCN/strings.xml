@@ -265,7 +265,7 @@
     <string name="missing_dot_separator">缺少点号分隔符</string>
     <string name="invalid_public_key_encoding">公钥编码无效</string>
     <string name="unknown_error">未知错误</string>
-    <string name="together">一起</string>
+    <string name="together">更完美</string>
     <string name="motivation_1">LibreFit 是一个由个人开发者出于热爱而创建的项目。开发者相信软件应当开放、简单、美观，最重要的是尊重用户隐私。</string>
     <string name="motivation_2">为了提供更好的使用体验，开发者投入了大量时间设计、编写和打磨每一个细节。这是对用户以及更美好的数字世界的承诺。</string>
     <string name="motivation_3">LibreFit 的持续发展离不开你的支持，无论是捐赠，还是参与代码和翻译贡献。</string>
@@ -292,7 +292,7 @@
     <string name="muscle_distribution_desc">- 此图表根据所选指标，展示各肌群在不同时间段内的**平均训练表现**。\n- 图例说明每一列所代表的时间段。\n- **历史**一列包含图表所示所有时间段之前完成的训练。\n- 可以通过图表上方的选项切换统计指标。</string>
     <string name="exercises_distribution_desc">- 此图表根据所选指标，展示各训练动作在不同时间段内的**平均训练表现**。\n- 图例说明每一列所代表的时间段。\n- **历史**一列包含图表所示所有时间段之前完成的训练。\n- 可以通过图表上方的选项切换统计指标。</string>
     <string name="librefit_is_under_threat">LibreFit 正面临威胁</string>
-    <string name="librefit_is_under_threat_desc">- 从 2026 年 9 月起，Google 计划收紧 Android 应用安装限制：开发者需要支付费用、完成注册并向 Google 提交个人身份证明，应用才能安装。\n- 这项政策可能削弱 Android 的开放生态，并限制用户在自己设备上自由安装应用的权利。\n- 请访问 keepandroidopen.org，了解相关情况以及如何参与倡议。</string>
+    <string name="librefit_is_under_threat_desc">- 从 2026 年 9 月起，Google 计划收紧 Android 应用安装限制：开发者需要支付费用、完成注册并向 Google 提交个人身份证明，应用才能安装。\n- 这项政策可能削弱 Android 的开放生态，并限制用户在自己设备上自由安装应用的权利。\n- 请访问 [keepandroidopen.org](https://keepandroidopen.org)，了解相关情况以及如何参与倡议。</string>
     <string name="weight">重量</string>
     <string name="rest_time">休息时间</string>
     <string name="type_of_set">组类型</string>
@@ -379,7 +379,7 @@
     <string name="language_swedish">瑞典语</string>
     <string name="language_portuguese">葡萄牙语</string>
     <string name="routine_saved">训练计划已保存</string>
-    <string name="lets_build">一起建设</string>
+    <string name="lets_build">一起让</string>
     <string name="tut_create_routine_headline">训练计划是可重复使用的训练模板。预先安排动作、组数和次数，之后即可随时按计划开始训练，并持续追踪训练表现。</string>
     <string name="make_it_yours">打造属于你的训练方式</string>
     <string name="barbell_calculator">杠铃配重计算器</string>
