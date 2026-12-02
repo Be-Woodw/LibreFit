@@ -15,7 +15,6 @@ The dataset unit test checks known IDs, names, step counts, and source empty ste
 - `London_Bridges`: the source says to descend until perpendicular to the ground; the checked image `London_Bridges/1.webp` depicts a different exercise.
 - `Lying_Rear_Delt_Raise`: the source starts with both arms but ends by saying to switch to the other arm.
 - `Narrow_Stance_Squats`: the source describes a narrow stance but retains a note about a medium stance.
-
 - `Seated_Barbell_Military_Press`: step 2 describes both an overhead and shoulder-height starting position.
 - `Seated_Close-Grip_Concentration_Barbell_Curl`: step 3 refers to dumbbells despite the barbell setup.
 - `Smith_Machine_Pistol_Squat`: step 2 ends in a stray list number `3`; the translation omits that formatting artifact.
@@ -37,5 +36,8 @@ The dataset unit test checks known IDs, names, step counts, and source empty ste
 - `Tate_Press`: step 2 specifies both shoulder-width and wider-than-shoulder-width arm spacing.
 - `Tuck_Crunch`: the source describes knees and toes as parallel to the floor, despite those being points rather than segments.
 - `Wind_Sprints`: step 2 ends in a stray list number `3`; the translation omits that formatting artifact.
+
+- `Single-Arm_Linear_Jammer`: checked image `0.webp` shows a horizontal bar without the anchored-end setup described by the source.
+- `Weighted_Sissy_Squat`: checked image `0.webp` does not depict the supported squat described by the instructions.
 
 These are pre-existing source issues. The translation change does not replace the canonical dataset or images.
