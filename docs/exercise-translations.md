@@ -24,4 +24,9 @@ The dataset unit test checks known IDs, names, step counts, and source empty ste
 - `Standing_Leg_Curl`: the source combines a standing-machine setup with the word “lie”; the translation retains the described forward-leaning supported position.
 - `Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl`: the title says palms-up, while the setup specifies a pronated grip with palms facing backward; the instructions retain that setup.
 
+- `Single-Leg_High_Box_Squat`: the title says squat, but the instructions describe stepping onto and off a box.
+- `Weighted_Sissy_Squat`: the source explicitly says toes raised; the translation retains this instead of silently substituting heels raised.
+- `Weighted_Squat`: the source makes a blanket knees-past-toes claim; the translation attributes it to the source.
+- `Wide-Grip_Barbell_Bench_Press` and `Wide-Grip_Decline_Barbell_Bench_Press`: the source describes the bar as perpendicular to the floor; the translation attributes that contradictory geometry to the source.
+
 These are pre-existing source issues. The translation change does not replace the canonical dataset or images.
