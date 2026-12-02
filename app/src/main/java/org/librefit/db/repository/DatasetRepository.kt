@@ -8,11 +8,15 @@
 
 package org.librefit.db.repository
 
+import android.app.Application
 import android.content.Context
 import androidx.core.content.pm.PackageInfoCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -22,8 +26,11 @@ import kotlinx.serialization.json.Json
 import org.librefit.R
 import org.librefit.db.dao.DatasetDao
 import org.librefit.db.entity.ExerciseDC
+import org.librefit.db.entity.ExerciseTranslation
 import org.librefit.ui.models.UiExerciseDC
 import org.librefit.ui.models.mappers.toUi
+import org.librefit.enums.userPreferences.Language
+import org.librefit.util.configurationChanges
 
 /**
  * Repository class to provide `res/raw/exercises.json` as a [List] of [ExerciseDC].
@@ -42,13 +49,56 @@ class DatasetRepository(
     private val userPreferencesRepository: UserPreferencesRepository,
     private val context: Context,
 ) {
-    val dataset: StateFlow<List<UiExerciseDC>> = datasetDao.getDataset()
-        .map { dataset -> dataset.map { it.toUi() } }
-        .stateIn(
-            scope = applicationScope,
-            started = SharingStarted.Eagerly,
-            initialValue = emptyList()
-        )
+    private val application = context.applicationContext as Application
+
+    /**
+     * The translation overlay is presentation-only: the Room dataset remains in its
+     * original language and is never rewritten when the app locale changes.
+     */
+    val translations: StateFlow<Map<String, ExerciseTranslation>> =
+        combine(
+            userPreferencesRepository.language,
+            application.configurationChanges()
+                .onStart { emit(application.resources.configuration) }
+        ) { selectedLanguage, configuration ->
+            val isSimplifiedChinese = when (selectedLanguage) {
+                Language.SIMPLIFIED_CHINESE -> true
+                Language.SYSTEM -> configuration.locales[0].language == "zh"
+                else -> false
+            }
+
+            if (isSimplifiedChinese) {
+                val translationJson = context.resources
+                    .openRawResource(R.raw.exercises_zh_cn)
+                    .bufferedReader()
+                    .use { it.readText() }
+                Json.decodeFromString<Map<String, ExerciseTranslation>>(translationJson)
+            } else {
+                emptyMap()
+            }
+        }
+            .distinctUntilChanged()
+            .flowOn(Dispatchers.IO)
+            .stateIn(
+                scope = applicationScope,
+                started = SharingStarted.Eagerly,
+                initialValue = emptyMap()
+            )
+
+    val dataset: StateFlow<List<UiExerciseDC>> = combine(
+        datasetDao.getDataset(),
+        translations
+    ) { dataset, translations ->
+        dataset.map { it.toUi(translations) }
+    }.stateIn(
+        scope = applicationScope,
+        started = SharingStarted.Eagerly,
+        initialValue = emptyList()
+    )
+
+    fun toUi(exerciseDC: ExerciseDC): UiExerciseDC {
+        return exerciseDC.toUi(translations.value)
+    }
 
     fun updateDatasetOnAppUpdate() {
         applicationScope.launch(Dispatchers.IO) {
@@ -88,10 +138,12 @@ class DatasetRepository(
     }
 
     suspend fun getExerciseFromId(id: String): UiExerciseDC? {
-        return datasetDao.getExerciseFromId(id)?.toUi()
+        return datasetDao.getExerciseFromId(id)?.toUi(translations.value)
     }
 
     fun getExerciseFlowFromId(id: String): Flow<UiExerciseDC?> {
-        return datasetDao.getExerciseFlowFromId(id).map { it?.toUi() }
+        return combine(datasetDao.getExerciseFlowFromId(id), translations) { exercise, translations ->
+            exercise?.toUi(translations)
+        }
     }
 }
