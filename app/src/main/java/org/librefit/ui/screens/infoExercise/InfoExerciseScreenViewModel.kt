@@ -39,7 +39,6 @@ import org.librefit.ui.components.charts.Point
 import org.librefit.ui.models.UiExerciseDC
 import org.librefit.ui.models.UiWorkoutWithExercisesAndSets
 import org.librefit.ui.models.mappers.toEntity
-import org.librefit.ui.models.mappers.toUi
 
 class InfoExerciseScreenViewModel(
     route: Route.InfoExerciseScreen,
@@ -85,9 +84,8 @@ class InfoExerciseScreenViewModel(
     }
 
     val workoutsWithExercises: StateFlow<List<UiWorkoutWithExercisesAndSets>> = workoutRepository
-        .getCompletedWorkoutsWithExercisesWithIdExerciseDC(idExerciseDC)
+        .getCompletedWorkoutsWithExercisesWithIdExerciseDCUi(idExerciseDC)
         .distinctUntilChanged()
-        .map { list -> list.map { it.toUi() } }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
