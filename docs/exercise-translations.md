@@ -9,7 +9,7 @@ The dataset unit test checks known IDs, names, step counts, and source empty ste
 ## Source issues retained for separate review
 
 - `Barbell_Squat_To_A_Bench` and `Clean`: the second source instruction is empty; the overlay preserves it.
-- `One-Arm_Kettlebell_Swings`: the source has no instructions; the overlay translates its name without inventing steps.
+- `One-Arm_Kettlebell_Swings` and `Push_Press`: the source has no instructions; the overlay translates their names without inventing steps.
 - `Leverage_Deadlift`: the source describes setup and returning the weight, but omits the lifting phase.
 - `Muscle_Up`: the source mixes a pull-up bar and rings; the checked image `Muscle_Up/0.webp` depicts a different exercise.
 - `London_Bridges`: the source says to descend until perpendicular to the ground; the checked image `London_Bridges/1.webp` depicts a different exercise.
